@@ -1,29 +1,279 @@
 <!doctype html>
 <html lang="is">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Inneign – aðstoð</title>
-<link rel="stylesheet" href="style.css">
-</head>
-<body><main>
-<p class="eyebrow">INNEIGN</p>
-<h1>Allar inneignarnótur á einum stað</h1>
-<p>Inneign geymir inneignarnótur, gjafabréf og afsláttarmiða í símanum svo þú þarft ekki að hafa pappírinn með þér. Skannaðu strikamerkið eða sláðu inn númerið, taktu mynd af nótunni og sýndu hana við kassann.</p>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inneign – inneignarnótur í símanum</title>
+<meta name="description" content="Inneign geymir inneignarnótur, gjafabréf og afsláttarmiða í símanum. Skannaðu strikamerkið einu sinni og sýndu það við kassann.">
+<meta property="og:title" content="Inneign – inneignarnótur í símanum">
+<meta property="og:description" content="Hættu að leita að inneignarnótunni í skúffunni. Skannaðu hana einu sinni og sýndu hana í símanum við kassann.">
+<meta property="og:image" content="https://sigmarb.github.io/inneign-app/img/1-heim.png">
+<meta name="apple-itunes-app" content="app-id=6837406098">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4EEE3; --fg:#15263A; --muted:#5E6878; --card:#FFFBF5; --line:#E4DBCB;
+  --orange:#D4512A; --teal:#1F5E63; --navy:#15263A; --plum:#553A5E; --on-dark:#F4EEE3;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 "DM Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--orange)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.serif{font-family:Fraunces,Georgia,serif;letter-spacing:-.02em}
 
-<div class="card">
-<h2 style="margin-top:0">Aðstoð</h2>
-<p>Ertu með spurningu, fannstu villu eða viltu stinga upp á nýjung? Sendu póst á <a href="mailto:sigmarb@me.com">sigmarb@me.com</a> og við svörum eins fljótt og hægt er.</p>
+/* top bar */
+header{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--fg);font-weight:700;letter-spacing:.14em;font-size:13px}
+.brand img{width:36px;height:36px;border-radius:9px}
+header nav{display:flex;gap:20px;font-size:15px}
+header nav a{color:var(--muted);text-decoration:none}
+header nav a:hover{color:var(--fg)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding:40px 0 72px}
+.eyebrow{color:var(--orange);font-weight:700;letter-spacing:.16em;font-size:13px;margin:0 0 14px}
+h1{font-size:clamp(40px,6vw,68px);line-height:1.02;margin:0 0 20px}
+.lead{font-size:20px;color:var(--muted);max-width:30ch;margin:0 0 32px}
+.get{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.store{display:inline-flex;align-items:center;gap:12px;background:var(--fg);color:var(--bg);text-decoration:none;padding:14px 22px;border-radius:14px;font-weight:700;font-size:17px}
+.store svg{width:22px;height:22px;fill:currentColor}
+.store small{display:block;font-weight:500;font-size:12px;opacity:.75;line-height:1}
+.qr{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px 16px 10px 10px}
+.qr img{width:96px;height:96px;border-radius:8px;display:block}
+.qr p{margin:0;font-size:14px;color:var(--muted);max-width:14ch;line-height:1.4}
+.qr strong{color:var(--fg);display:block}
+.free{font-size:14px;color:var(--muted);margin-top:18px}
+
+.phone{position:relative;justify-self:center;width:min(320px,80vw)}
+.phone img{width:100%;display:block;border-radius:38px;box-shadow:0 30px 60px -20px rgba(21,38,58,.35),0 0 0 8px #0B1320}
+.blob{position:absolute;border-radius:50%;z-index:-1}
+.blob.a{width:260px;height:260px;background:var(--orange);right:-90px;top:-40px}
+.blob.b{width:200px;height:200px;background:var(--teal);left:-80px;bottom:30px}
+
+/* features */
+section{padding:72px 0}
+h2{font-size:clamp(30px,4vw,44px);line-height:1.1;margin:0 0 14px}
+.sub{color:var(--muted);max-width:52ch;margin:0 0 40px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.f{display:flex;background:var(--card);border-radius:22px;min-height:150px;position:relative;box-shadow:0 1px 0 rgba(21,38,58,.04)}
+.f .stub{flex:0 0 112px;border-radius:22px 0 0 22px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;position:relative}
+.f .stub svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.f .stub b{font-size:11px;letter-spacing:.16em;font-weight:700}
+.f .stub::before,.f .stub::after{content:"";position:absolute;right:-11px;width:22px;height:22px;border-radius:50%;background:var(--bg)}
+.f .stub::before{top:-11px}.f .stub::after{bottom:-11px}
+.f .body{padding:20px 20px 20px 26px;border-left:3px dotted var(--line);margin-left:0}
+.f h3{margin:0 0 6px;font-size:19px}
+.f p{margin:0;color:var(--muted);font-size:16px}
+
+/* summary card like the app */
+.sum{background:var(--navy);color:var(--on-dark);border-radius:28px;padding:28px 28px 26px;position:relative;overflow:hidden;margin-top:28px;max-width:440px}
+.sum::before{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:var(--orange);right:-60px;top:-70px}
+.sum::after{content:"";position:absolute;width:150px;height:150px;border-radius:50%;background:var(--teal);right:90px;bottom:-110px}
+.sum *{position:relative;z-index:1}
+.sum small{font-weight:500;opacity:.85}
+.sum .amt{font-family:Fraunces,serif;font-weight:700;font-size:44px;letter-spacing:-.02em;line-height:1.1;margin:4px 0 6px}
+.sum .meta{font-size:14px;opacity:.8}
+
+/* screenshots */
+.shots{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 20px 28px;margin:0 -20px}
+.shots figure{margin:0;flex:0 0 auto;width:calc((100% - 128px)/5);min-width:190px;scroll-snap-align:center}
+.shots img{width:100%;display:block;border-radius:28px;box-shadow:0 18px 40px -18px rgba(21,38,58,.4),0 0 0 6px #0B1320}
+.shots figcaption{text-align:center;font-size:14px;color:var(--muted);margin-top:16px}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
+.step{border-top:2px solid var(--fg);padding-top:16px}
+.step::before{counter-increment:s;content:"0" counter(s);font-family:Fraunces,serif;font-size:32px;font-weight:700;color:var(--orange);display:block;margin-bottom:6px}
+.step h3{margin:0 0 4px;font-size:19px}
+.step p{margin:0;color:var(--muted);font-size:16px}
+
+/* cta band */
+.band{background:var(--navy);color:var(--on-dark);border-radius:32px;padding:48px;display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center;position:relative;overflow:hidden}
+.band h2{color:var(--on-dark)}
+.band p{color:#B9C2CE;margin:0 0 24px;max-width:40ch}
+.band .store{background:var(--on-dark);color:#15263A}
+.band .qrbig{background:#fff;border-radius:22px;padding:14px;text-align:center}
+.band .qrbig img{width:170px;height:170px;display:block}
+.band .qrbig span{display:block;color:#15263A;font-size:13px;font-weight:700;margin-top:6px}
+.band::after{content:"";position:absolute;width:280px;height:280px;border-radius:50%;background:var(--orange);right:-120px;top:-140px;opacity:.9}
+.band > *{position:relative;z-index:1}
+
+/* support */
+.faq{display:grid;grid-template-columns:1fr 1fr;gap:12px 40px}
+.faq h3{font-size:17px;margin:0 0 4px}
+.faq p{margin:0 0 18px;color:var(--muted);font-size:16px}
+.contact{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;margin-top:24px}
+
+footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:var(--muted)}
+
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;gap:56px;padding-top:16px;text-align:left}
+  .grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .band{grid-template-columns:1fr;padding:32px 24px}
+  .faq{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  header nav{display:none}
+  .grid,.steps{grid-template-columns:1fr}
+  .qr{display:none}
+  .f .stub{flex-basis:80px}
+  .f .stub b{font-size:9px;letter-spacing:.12em}
+  .f .body{padding:18px 16px 18px 20px}
+  .lead{font-size:18px}
+  section{padding:56px 0}
+  .shots figure{width:200px}
+  .blob.a{width:200px;height:200px;right:-40px}
+  .blob.b{left:-40px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <a class="brand" href="#"><img src="img/icon.png" alt=""> INNEIGN</a>
+  <nav>
+    <a href="#virkni">Virkni</a>
+    <a href="#myndir">Skjámyndir</a>
+    <a href="#adstod">Aðstoð</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div>
+    <p class="eyebrow">INNEIGNARNÓTUR · GJAFABRÉF · AFSLÁTTARMIÐAR</p>
+    <h1 class="serif">Nótan er alltaf í vasanum.</h1>
+    <p class="lead">Hættu að leita að inneignarnótunni í skúffunni. Skannaðu hana einu sinni og sýndu hana í símanum við kassann.</p>
+    <div class="get">
+      <a class="store" href="https://apps.apple.com/app/id6837406098">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.86-.76-1.47.02-2.83.86-3.59 2.17-1.53 2.65-.39 6.58 1.1 8.73.73 1.05 1.6 2.23 2.73 2.19 1.1-.04 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.12.83-1.22 1.18-2.4 1.2-2.46-.03-.01-2.29-.88-2.3-3.49zM14.2 6.14c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.64-1.05 1.68-.92 2.67.97.08 1.96-.49 2.56-1.22z"/></svg>
+        <span><small>Sæktu í</small>App Store</span>
+      </a>
+      <div class="qr">
+        <img src="img/qr.svg" alt="QR-kóði sem opnar Inneign í App Store">
+        <p><strong>Skannaðu með símanum</strong>til að opna appið í App Store</p>
+      </div>
+    </div>
+    <p class="free">Ókeypis · Fyrir iPhone · Engin innskráning</p>
+  </div>
+  <div class="phone">
+    <span class="blob a"></span><span class="blob b"></span>
+    <img src="img/1-heim.png" alt="Forsíða Inneignar með samtölu og lista yfir nótur">
+  </div>
 </div>
 
-<h2>Algengar spurningar</h2>
-<p><strong>Hvar eru nóturnar mínar geymdar?</strong><br>Í símanum þínum og, ef iCloud er virkt, í þínu eigin iCloud. Enginn annar hefur aðgang að þeim.</p>
-<p><strong>Nótan mín er ekki með strikamerki.</strong><br>Veldu „Slá inn númer“ þegar þú skráir nótuna, eða „Enginn kóði á nótunni“ og sýndu myndina við afgreiðslu.</p>
-<p><strong>Gjafabréfið gildir fyrir vöru, ekki upphæð.</strong><br>Veldu „Vara eða þjónusta“ og skrifaðu t.d. „1x miðstærð popp“.</p>
-<p><strong>Nóturnar birtast ekki á nýja símanum.</strong><br>Gakktu úr skugga um að þú sért skráð(ur) inn með sama Apple-aðgangi og að iCloud sé virkt fyrir Inneign í stillingum símans.</p>
+</div>
 
-<hr>
-<h2>Support (English)</h2>
-<p>Inneign keeps your store credit notes, gift cards and vouchers on your phone. For help or feedback, email <a href="mailto:sigmarb@me.com">sigmarb@me.com</a>.</p>
+<section id="virkni">
+<div class="wrap">
+  <h2 class="serif">Allt sem nótan þarf.</h2>
+  <p class="sub">Inneign er einfalt veski fyrir pappírinn sem endar alltaf týndur. Svona virkar það.</p>
+  <div class="grid">
+    <div class="f">
+      <div class="stub" style="background:var(--orange)"><svg viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8v8M11 8v8M15 8v8M18 8v8"/></svg><b>SKANNA</b></div>
+      <div class="body"><h3>Skannaðu strikamerkið</h3><p>Strikamerki eða QR-kóði – appið þekkir tegundina sjálft og teiknar kóðann upp aftur.</p></div>
+    </div>
+    <div class="f">
+      <div class="stub" style="background:var(--teal)"><svg viewBox="0 0 24 24"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></svg><b>NÚMER</b></div>
+      <div class="body"><h3>Eða bara númerið</h3><p>Engin strikamerki á nótunni? Sláðu inn númerið og starfsmaðurinn slær það inn.</p></div>
+    </div>
+    <div class="f">
+      <div class="stub" style="background:var(--plum)"><svg viewBox="0 0 24 24"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><b>GJAFABRÉF</b></div>
+      <div class="body"><h3>Upphæð eða vara</h3><p>Skráðu krónur – eða það sem gjafabréfið gildir fyrir, t.d. „2x bíómiði og popp“.</p></div>
+    </div>
+    <div class="f">
+      <div class="stub" style="background:var(--navy)"><svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg><b>KASSINN</b></div>
+      <div class="body"><h3>Sýndu við kassann</h3><p>Kóðinn birtist á heilskjá og skjárinn fer í hámarksbirtu svo skanninn nær honum strax.</p></div>
+    </div>
+    <div class="f">
+      <div class="stub" style="background:#B8862B"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b>GILDISTÍMI</b></div>
+      <div class="body"><h3>Ekkert rennur út óvart</h3><p>Sjáðu samtals inneign og hvaða nótur renna út á næstu 30 dögum.</p></div>
+    </div>
+    <div class="f">
+      <div class="stub" style="background:var(--teal)"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><b>ÖRYGGI</b></div>
+      <div class="body"><h3>Bara þín gögn</h3><p>Nóturnar eru í símanum og þínu eigin iCloud. Enginn aðgangur, engar auglýsingar, engin gagnasöfnun.</p></div>
+    </div>
+  </div>
+</div>
+</section>
 
-<nav><a href="privacy.html">Persónuvernd / Privacy Policy</a></nav>
-</main></body></html>
+<section id="myndir" style="padding-top:24px">
+<div class="wrap">
+  <h2 class="serif">Svona lítur það út.</h2>
+  <p class="sub">Hreint og skýrt – allar nóturnar á einum stað.</p>
+  <div class="shots">
+    <figure><img src="img/1-heim.png" alt="Forsíða með samtölu" loading="lazy"><figcaption>Öll inneignin á einum stað</figcaption></figure>
+    <figure><img src="img/3-nota.png" alt="Inneignarnóta með strikamerki" loading="lazy"><figcaption>Strikamerkið tilbúið</figcaption></figure>
+    <figure><img src="img/4-heilskja.png" alt="Kóði á heilskjá" loading="lazy"><figcaption>Heilskjár við kassann</figcaption></figure>
+    <figure><img src="img/2-vara.png" alt="Gjafabréf fyrir vöru" loading="lazy"><figcaption>Gjafabréf fyrir vöru</figcaption></figure>
+    <figure><img src="img/5-numer.png" alt="Nóta með númeri" loading="lazy"><figcaption>Nóta með bara númeri</figcaption></figure>
+  </div>
+</div>
+</section>
+
+<section style="padding-top:24px">
+<div class="wrap">
+  <h2 class="serif">Þrjú skref.</h2>
+  <p class="sub">Ný nóta er komin í símann á nokkrum sekúndum.</p>
+  <div class="steps">
+    <div class="step"><h3>Skannaðu</h3><p>Beindu myndavélinni að strikamerkinu eða sláðu inn númerið.</p></div>
+    <div class="step"><h3>Skráðu</h3><p>Verslun, upphæð og gildistími – og mynd af nótunni ef þú vilt.</p></div>
+    <div class="step"><h3>Sýndu</h3><p>Opnaðu nótuna við kassann og merktu hana notaða á eftir.</p></div>
+  </div>
+</div>
+</section>
+
+<section style="padding-top:24px">
+<div class="wrap">
+  <div class="band">
+    <div>
+      <h2 class="serif">Náðu í Inneign.</h2>
+      <p>Ókeypis fyrir iPhone. Skannaðu kóðann með myndavél símans eða ýttu á hnappinn.</p>
+      <a class="store" href="https://apps.apple.com/app/id6837406098">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.86-.76-1.47.02-2.83.86-3.59 2.17-1.53 2.65-.39 6.58 1.1 8.73.73 1.05 1.6 2.23 2.73 2.19 1.1-.04 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.12.83-1.22 1.18-2.4 1.2-2.46-.03-.01-2.29-.88-2.3-3.49zM14.2 6.14c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.64-1.05 1.68-.92 2.67.97.08 1.96-.49 2.56-1.22z"/></svg>
+        <span><small>Sæktu í</small>App Store</span>
+      </a>
+    </div>
+    <div class="qrbig">
+      <img src="img/qr.svg" alt="QR-kóði sem opnar Inneign í App Store">
+      <span>Skannaðu mig</span>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="adstod" style="padding-top:24px">
+<div class="wrap">
+  <h2 class="serif">Aðstoð.</h2>
+  <p class="sub">Algengar spurningar. Finnurðu ekki svarið? Sendu okkur línu.</p>
+  <div class="faq">
+    <div><h3>Hvar eru nóturnar mínar geymdar?</h3><p>Í símanum þínum og, ef iCloud er virkt, í þínu eigin iCloud. Enginn annar hefur aðgang að þeim.</p></div>
+    <div><h3>Nótan mín er ekki með strikamerki.</h3><p>Veldu „Slá inn númer“ þegar þú skráir nótuna, eða „Enginn kóði á nótunni“ og sýndu myndina við afgreiðslu.</p></div>
+    <div><h3>Gjafabréfið gildir fyrir vöru, ekki upphæð.</h3><p>Veldu „Vara eða þjónusta“ og skrifaðu t.d. „1x miðstærð popp“.</p></div>
+    <div><h3>Nóturnar birtast ekki á nýja símanum.</h3><p>Gakktu úr skugga um að þú sért skráð(ur) inn með sama Apple-aðgangi og að iCloud sé virkt fyrir Inneign í stillingum símans.</p></div>
+  </div>
+  <div class="contact">
+    <strong>Hafðu samband</strong><br>
+    Spurning, villa eða hugmynd að nýjung? Sendu póst á <a href="mailto:sigmarb@me.com">sigmarb@me.com</a>.
+    <p class="muted" style="margin:12px 0 0;color:var(--muted);font-size:15px"><em>English:</em> Inneign keeps your store credit notes, gift cards and vouchers on your iPhone. For help or feedback, email <a href="mailto:sigmarb@me.com">sigmarb@me.com</a>.</p>
+  </div>
+</div>
+</section>
+
+<div class="wrap">
+<footer>
+  <span>© 2026 Inneign</span>
+  <span><a href="privacy.html">Persónuvernd / Privacy Policy</a></span>
+</footer>
+</div>
+
+</body>
+</html>
