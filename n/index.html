@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="is">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Þú fékkst nótu í Inneign</title>
+<meta name="description" content="Ýttu til að opna nótuna í Inneign.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="Þú fékkst nótu í Inneign">
+<meta property="og:description" content="Ýttu til að opna nótuna í Inneign.">
+<meta property="og:image" content="https://inneign.app/img/deila.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="is_IS">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/icon.png">
+<!-- The key to the note is in the part of the address after #, which is never sent to the web server.
+     Keep this page free of analytics and other third-party code. -->
+<link rel="stylesheet" href="../style.css">
+<style>
+main{max-width:480px;padding-top:48px}
+.icon{width:64px;height:64px;border-radius:15px;display:block;margin-bottom:20px}
+.btn{display:block;text-align:center;text-decoration:none;font-weight:700;font-size:17px;padding:16px 20px;border-radius:14px;margin:12px 0}
+.open{background:var(--accent);color:#fff}
+.get{background:var(--fg);color:var(--bg)}
+[hidden]{display:none}
+</style>
+</head>
+<body><main>
+<img class="icon" src="../img/icon.png" alt="">
+<h1 id="title">Þú fékkst nótu</h1>
+<div id="ok">
+<p>Einhver deildi með þér inneignarnótu eða gjafabréfi í appinu Inneign.</p>
+<a class="btn open" id="open" href="#">Opna í Inneign</a>
+<div class="card">
+<strong>Ertu ekki með Inneign?</strong>
+<p>Sæktu appið ókeypis, komdu svo aftur hingað og ýttu á „Opna í Inneign“.</p>
+<a class="btn get" href="https://apps.apple.com/is/app/inneign/id6837406098">Sækja í App Store</a>
+</div>
+<p class="muted">Ef nótan opnast ekki skaltu uppfæra Inneign í App Store. Appið er eins og er bara til fyrir iPhone.</p>
+</div>
+<p id="bad" hidden>Það vantar hluta af hlekknum. Biddu um að fá nótuna senda aftur.</p>
+<nav><a href="../">Um Inneign</a><a href="../privacy.html">Persónuvernd</a></nav>
+</main>
+<script>
+function show(){
+  var m=/^#([0-9a-f]{64})$/i.exec(location.hash);
+  document.getElementById('ok').hidden=!m;
+  document.getElementById('bad').hidden=!!m;
+  document.getElementById('title').textContent=m?'Þú fékkst nótu':'Hlekkurinn virkar ekki';
+  if(m)document.getElementById('open').href='inneign://n/#'+m[1];
+}
+show();addEventListener('hashchange',show);
+</script>
+</body></html>
