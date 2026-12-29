@@ -35,11 +35,11 @@ main{max-width:480px;padding-top:48px}
 <p>Einhver deildi með þér inneignarnótu eða gjafabréfi í appinu Inneign.</p>
 <a class="btn open" id="open" href="#">Opna í Inneign</a>
 <div class="card">
-<strong>Ertu ekki með Inneign?</strong>
-<p>Sæktu appið ókeypis, komdu svo aftur hingað og ýttu á „Opna í Inneign“.</p>
-<a class="btn get" href="https://apps.apple.com/is/app/inneign/id6837406098">Sækja í App Store</a>
+<strong id="get">Ertu ekki með nýjustu útgáfuna af Inneign?</strong>
+<p>Sæktu eða uppfærðu appið, það er ókeypis. Komdu svo aftur hingað og ýttu á „Opna í Inneign“.</p>
+<a class="btn get" href="https://apps.apple.com/is/app/inneign/id6837406098">Opna App Store</a>
 </div>
-<p class="muted">Ef nótan opnast ekki skaltu uppfæra Inneign í App Store. Appið er eins og er bara til fyrir iPhone.</p>
+<p class="muted">Til að opna nótuna þarf Inneign 1.3 eða nýrri. Appið er eins og er bara til fyrir iPhone.</p>
 </div>
 <p id="bad" hidden>Það vantar hluta af hlekknum. Biddu um að fá nótuna senda aftur.</p>
 <nav><a href="../">Um Inneign</a><a href="../privacy.html">Persónuvernd</a></nav>
@@ -50,8 +50,14 @@ function show(){
   document.getElementById('ok').hidden=!m;
   document.getElementById('bad').hidden=!!m;
   document.getElementById('title').textContent=m?'Þú fékkst nótu':'Hlekkurinn virkar ekki';
-  if(m)document.getElementById('open').href='inneign://n/#'+m[1];
+  if(m)document.getElementById('open').href='inneign-nota://n/#'+m[1];
 }
+// Older versions do not know this link, so nothing opens: point to the update.
+document.getElementById('open').addEventListener('click',function(){
+  setTimeout(function(){
+    if(!document.hidden)document.getElementById('get').textContent='Opnaðist nótan ekki? Uppfærðu Inneign.';
+  },2500);
+});
 show();addEventListener('hashchange',show);
 </script>
 </body></html>
